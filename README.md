@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shoe Costing Calculator
 
-## Getting Started
+A small web tool for shoe makers that works out cost per pair and real profit for a production batch, selling direct or through a marketplace.
 
-First, run the development server:
+[Live demo](https://shoe-costing-calculator.vercel.app/)
+
+## Why I built it
+
+This tool is based on a real workflow: producing shoes in batches bought per kodi (1 kodi = 20 pairs), ordering custom boxes and plastic for the whole batch, then selling either directly or through a marketplace that takes a fee.
+
+## How it is calculated
+
+- Total cost = production price × quantity + box cost + plastic cost.
+- Cost per pair = total cost ÷ number of pairs.
+- Direct profit per pair = selling price − cost per pair.
+- Marketplace profit per pair = selling price − cost per pair − marketplace fee (a percentage of selling price) − shipping paid by the seller.
+- Margins are shown both on cost and on selling price.
+
+Example: 5 kodi (100 pairs) at Rp 2.000.000 per kodi, boxes at Rp 2.000.000, plastic at Rp 1.000.000, and a selling price of Rp 200.000 per pair gives a cost per pair of Rp 130.000. Direct profit is Rp 70.000 per pair (53.8% on cost, 35.0% on price). Marketplace profit is Rp 42.000 per pair with a 10% fee and Rp 8.000 shipping (32.3% on cost, 21.0% on price).
+
+## Built with
+
+Next.js, TypeScript, and Tailwind CSS. There is no backend or database; all calculations run in the browser.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Author
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[Wian Astrillia](https://belleian.vercel.app)
